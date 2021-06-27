@@ -1,0 +1,78 @@
+## Configuration
+
+At the moment of writing the documentation, the default configuration file is the next. The default `driver` is `kind`, the default `provisioner` is `helm`, the default `verifier` is `helm` and the default `linter` is `helm`:
+
+```yaml
+---
+driver:
+  name: kind
+provisioner:
+  name: helm
+lint: |-
+  set -e
+  helm lint
+verifier:
+  name: helm
+dependency:
+  name: helm
+```
+
+### Driver
+- name: The driver name. **Required**
+- kubernetes-version: The kubernetes version. **Optional**
+
+```yaml
+driver:
+  name: kind
+```
+
+## Provisioner
+- name: The `provisioner` name. **Required**
+- values: The configuration for the provisioner. When using `helm`, it would be the values for the helm chart. **Optional**
+
+```yaml
+provisioner:
+  name: helm
+  values: 
+    ingress:
+      enabled: true
+```
+
+## Verifier
+- name: The `verifier` name. **Required**
+
+```yaml
+verifier:
+  name: helm
+```
+
+## Dependency
+- name: The `dependency` manager name. **Required**
+- charts: A list of dependencies to install. **Optional**
+  - repository-name: The name of the helm repository.
+  - repository-url: The url of the helm repository.
+
+```yaml
+dependency:
+  name: helm
+  charts:
+    - repository-name: drone
+      repository-url: https://drone.github.io/charts
+```
+
+## Prepare
+- name: The name of the helm chart.
+- values: The configuration for the provisioner. When using `helm`, it would be the values for the helm chart. **Optional**
+- version: The version of the helm chart. **Optional**
+
+```yaml
+prepare:
+  - name: drone/drone
+    version: 0.1.7
+    values:
+      env:
+        DRONE_SERVER_HOST: localhost
+```
+
+## Lint
+It doesn't accept any parameter, just a list of commands that are executed at the OS level. It's recommendable that the first line is `set -e`. This way the step will fail when any of the commands return a failure. 
