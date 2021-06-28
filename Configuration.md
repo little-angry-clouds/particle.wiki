@@ -1,5 +1,3 @@
-## Configuration
-
 At the moment of writing the documentation, the default configuration file is the next. The default `driver` is `kind`, the default `provisioner` is `helm`, the default `verifier` is `helm` and the default `linter` is `helm`:
 
 ```yaml

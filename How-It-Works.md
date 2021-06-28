@@ -1,5 +1,3 @@
-## How it works
-
 `particle` is basically a big glue program. Its aim is to create one interface to test kubernetes manifests, even when you use different tools. The steps are, more or less:
 
 - Create a kubernetes cluster

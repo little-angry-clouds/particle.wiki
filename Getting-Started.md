@@ -1,5 +1,3 @@
-# Getting Started
-
 In this guide we'll walk you through how to install particle, create a helm chart and test it.
 
 We'll be using the default `driver` and `provisioner`, which are `kind` and `helm`.

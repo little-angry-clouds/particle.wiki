@@ -1,5 +1,3 @@
-## Commands
-
 In this section we'll see each command that `particle` supports and explain its function.
 
 ### Cleanup
