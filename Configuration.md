@@ -15,7 +15,7 @@ dependency:
   name: helm
 ```
 
-### Driver
+## Driver
 - name: The driver name. **Required**
 - kubernetes-version: The kubernetes version. **Optional**
 
