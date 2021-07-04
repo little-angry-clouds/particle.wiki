@@ -30,14 +30,19 @@ The `provisioner` is the component that manages the kubernetes manifests. Its in
 
 ### Verifier
 
-The `verifier` is the component that executes tests. Its interface is comprised by:
-- Verify: It executes the test. With the `helm` `verifier`, it executes `helm test`.
+The `verifier` it's not really a component as much as a "do what you need" section. That's because the verifying process it's really different from the previous steps. You'll want to create one cluster, but you'll might want to execute multiple verifiers. 
+
+For example, you'll might want to execute [bats](https://github.com/bats-core/bats-core), [goss](https://github.com/aelsabbahy/goss), [sonobuoy](https://github.com/vmware-tanzu/sonobuoy), ... There's multiple tools and you might want to execute them all, and you might want to execute them all. If `particle` tried to offer an API for all of them, it would act as a bottleneck.
+
+For that reason, the `verifier` component just executes the commands that you pass to it through the configuration.
+
+You may see examples [here](https://github.com/little-angry-clouds/particle/wiki/Verifiers).
 
 ### Linter
 
 The `linter` it's not really a component as much as a "do what you need" section. That's because the linting process it's really different from the previous steps. You'll want to create one cluster, but you'll might want to execute multiple linters. 
 
-For example, you'll might want to execute [yamllint](https://github.com/adrienverge/yamllint), [kubeval](https://github.com/instrumenta/kubeval), [OPA](https://www.openpolicyagent.org/docs/v0.12.2/kubernetes-admission-control/), ... There's multiple tools and you might want to execute them all, and you might want to execute them all. If `particle` tried to offer an API for all of them, it would act as a bottleneck. 
+For example, you'll might want to execute [yamllint](https://github.com/adrienverge/yamllint), [kubeval](https://github.com/instrumenta/kubeval), [OPA](https://www.openpolicyagent.org/docs/v0.12.2/kubernetes-admission-control/), ... There's multiple tools and you might want to execute them all, and you might want to execute them all. If `particle` tried to offer an API for all of them, it would act as a bottleneck.
 
 For that reason, the `linter` component just executes the commands that you pass to it through the configuration.
 

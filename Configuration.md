@@ -9,20 +9,24 @@ provisioner:
 linter: |-
   set -e
   helm lint
-verifier:
-  name: helm
+verifier: |-
+  set -e
+  helm test chart
 dependency:
   name: helm
 ```
 
 ## Driver
 - name: The driver name. **Required**
-- kubernetes-version: The kubernetes version. **Optional**
+  - Supported values: kind
+- kubernetes-version: The kubernetes version. The versions are `kind`'s node [tags](https://hub.docker.com/r/kindest/node/tags?page=1&ordering=last_updated). **Optional**
 
 ```yaml
 driver:
   name: kind
+  kubernetes-version: v1.21.2
 ```
+
 
 ## Provisioner
 - name: The `provisioner` name. **Required**
@@ -37,11 +41,12 @@ provisioner:
 ```
 
 ## Verifier
-- name: The `verifier` name. **Required**
+It doesn't accept any parameter, just a list of commands that are executed at the OS level. It's recommendable that the first line is `set -e`. This way the step will fail when any of the commands return a failure. 
 
 ```yaml
-verifier:
-  name: helm
+verifier: |-
+  set -e
+  helm test chart
 ```
 
 ## Dependency
