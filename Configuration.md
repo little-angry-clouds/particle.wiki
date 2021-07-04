@@ -6,7 +6,7 @@ driver:
   name: kind
 provisioner:
   name: helm
-lint: |-
+linter: |-
   set -e
   helm lint
 verifier:
@@ -72,5 +72,11 @@ prepare:
         DRONE_SERVER_HOST: localhost
 ```
 
-## Lint
+## Linter
 It doesn't accept any parameter, just a list of commands that are executed at the OS level. It's recommendable that the first line is `set -e`. This way the step will fail when any of the commands return a failure. 
+
+```yaml
+linter: |-
+  set -e
+  helm lint
+```
