@@ -18,7 +18,8 @@ cd "${batstmp}"
 curl -sSLO https://github.com/bats-core/bats-core/archive/v"${tag}".tar.gz
 tar -zxvf v"${tag}".tar.gz
 cd ..
-bash "${batstmp}"/bats-core-"${tag}"/install.sh ./
+mkdir -p bats
+bash "${batstmp}"/bats-core-"${tag}"/install.sh bats/
 rm -rf "${batstmp}"
 
 # Install libraries
@@ -60,7 +61,7 @@ Change the verifier configuration on your `particle.yml` file:
 ```yaml
 verifier: |-
   set -e
-  ./bin/bats particle/default/test.bats
+  ./bats/bin/bats particle/default/test.bats
 ```
 
 If your test fails, it won't show bats's error. To do so, enable the `--debug` flag.
