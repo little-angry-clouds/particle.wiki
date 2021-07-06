@@ -20,13 +20,28 @@ dependency:
 - name: The driver name. **Required**
   - Supported values: kind
 - kubernetes-version: The kubernetes version. The versions are `kind`'s node [tags](https://hub.docker.com/r/kindest/node/tags?page=1&ordering=last_updated). **Optional**
+- values: The configuration for the driver. When using `helm`, it would be the values for the [kind cluster](https://kind.sigs.k8s.io/docs/user/configuration/). **Optional**
 
 ```yaml
 driver:
   name: kind
   kubernetes-version: v1.21.2
+  values:
+    kind: Cluster
+    apiVersion: kind.x-k8s.io/v1alpha4
+    nodes:
+      - role: control-plane
+        kubeadmConfigPatches:
+          - |
+            kind: InitConfiguration
+            nodeRegistration:
+              kubeletExtraArgs:
+                node-labels: "ingress-ready=true"
+        extraPortMappings:
+          - containerPort: 80
+            hostPort: 8080
+            protocol: TCP
 ```
-
 
 ## Provisioner
 - name: The `provisioner` name. **Required**
@@ -65,7 +80,7 @@ dependency:
 
 ## Prepare
 - name: The name of the helm chart.
-- values: The configuration for the provisioner. When using `helm`, it would be the values for the helm chart. **Optional**
+- values: The configuration for the preparation. When using `helm`, it would be the values for the helm chart. **Optional**
 - version: The version of the helm chart. **Optional**
 
 ```yaml
