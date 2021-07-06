@@ -24,13 +24,12 @@ rm -rf "${batstmp}"
 
 # Install libraries
 mkdir -p particle/bats/lib/
-mkdir -p particle/bats/lib/detik/
 git clone https://github.com/ztombol/bats-support particle/bats/lib/bats-support
-git clone https://github.com/ztombol/bats-support particle/bats/lib/bats-assert
-wget https://raw.githubusercontent.com/bats-core/bats-detik/master/lib/detik.bash -O particle/bats/lib/detik/detik.bash
-wget https://raw.githubusercontent.com/bats-core/bats-detik/master/lib/linter.bash -O particle/bats/lib/detik/linter.bash
-wget https://raw.githubusercontent.com/bats-core/bats-detik/master/lib/utils.bash -O particle/bats/lib/detik/utils.bash
-chmod +x particle/bats/lib/detik/*.bash
+git clone https://github.com/ztombol/bats-assert particle/bats/lib/bats-assert
+wget https://raw.githubusercontent.com/bats-core/bats-detik/master/lib/detik.bash -O particle/bats/lib/detik.bash
+wget https://raw.githubusercontent.com/bats-core/bats-detik/master/lib/linter.bash -O particle/bats/lib/linter.bash
+wget https://raw.githubusercontent.com/bats-core/bats-detik/master/lib/utils.bash -O particle/bats/lib/utils.bash
+chmod +x particle/bats/lib/*.bash
 ```
 
 #### Example test
@@ -43,17 +42,19 @@ Save the next file at `particle/default/test.bats`:
 # Beware, this test assumes that the chart is called "nginx" and the provider is helm
 
 # It uses relatives paths because of how bats loads its libraries
-load "../bats/lib/detik/utils"
-load "../bats/lib/detik/detik"
+load "../bats/lib/detik"
+load "../bats/lib/linter"
+load "../bats/lib/bats-support/load"
+load "../bats/lib/bats-assert/load"
 
 DETIK_CLIENT_NAME="kubectl"
 
 @test "verify the deployment" {
     run verify "there are 2 pods named 'nginx'"
-    [ "$status" -eq 0 ]
+    assert_success
     
     run verify "there is 1 service named 'nginx'"
-    [ "$status" -eq 0 ]
+    assert_success
 }
 ```
 
