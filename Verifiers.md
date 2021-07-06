@@ -42,8 +42,9 @@ Save the next file at `particle/default/test.bats`:
 ```bash
 # Beware, this test assumes that the chart is called "nginx" and the provider is helm
 
-load "lib/utils"
-load "lib/detik"
+# It uses relatives paths because of how bats loads its libraries
+load "../bats/lib/detik/utils"
+load "../bats/lib/detik/detik"
 
 DETIK_CLIENT_NAME="kubectl"
 
