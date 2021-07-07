@@ -14,9 +14,9 @@ It creates the kubernetes cluster. For example, when using the `kind` `driver` i
 
 ## Dependency
 
-It adds the dependencies that the tests might need. For example, when using the `helm` `provisioner` it will add the helm repositories locally executing `helm repo add`. 
+It adds the dependencies that the tests might need. For example, when using the `helm` `provisioner` it will add the helm repositories locally executing `helm repo add`.
 
-An example use case would be if you're developing an application that connects to a MySQL database, in this section you'd declare the helm chart that you want to deploy before your application. 
+An example use case would be if you're developing an application that connects to a MySQL database, in this section you'd declare the helm chart that you want to deploy before your application.
 
 ## Destroy
 
@@ -28,7 +28,11 @@ It creates all the local files, from the kubernetes manifests to the `particle.y
 
 ## Lint
 
-It checks that all the files are correctly linted. There's no default linting method, since there might be an infinite amount, and you might want to execute multiple of them at a time, it doesn't make sense for `particle` to wrap them. The configuration for the linting is basically a list of commands that you want to execute in this step, and `particle` executes them. You can see more in the [configuration page](https://github.com/little-angry-clouds/particle/wiki/Configuration). 
+It checks that all the files are correctly linted. It's not integrated in `particle`, in the sense that it doesn't offer an API. You can pass to it any number of verifiers and the ones you want. It will all be executed as a shell script.
+
+By default, it will execute `helm lint`.
+
+You can see more in the [configuration page](https://github.com/little-angry-clouds/particle/wiki/Configuration).
 
 ## Prepare
 
@@ -40,4 +44,8 @@ It checks that `particle.yml` has the correct syntax. It basically checks its sc
 
 ## Verify
 
-It executes the tests. For example, if you're using the `helm` `provisioner`, it will basically execute `helm test`.
+It executes the tests that check that what's deployed in the cluster, it's in the desired state. It's not integrated in `particle`, in the sense that it doesn't offer an API. You can pass to it any number of verifiers and the ones you want. It will all be executed as a shell script.
+
+By default, it will execute `helm test`.
+
+You can see more in the [configuration page](https://github.com/little-angry-clouds/particle/wiki/Configuration).
