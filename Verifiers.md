@@ -29,8 +29,6 @@ chmod +x bats/lib/*.bash
 
 #### Example test
 
-There's more examples [https://github.com/bats-core/bats-detik#examples](here).
-
 Save the next file at `particle/default/test.bats`:
 
 ```bash
@@ -62,3 +60,5 @@ verifier: |-
 ```
 
 If your test fails, it won't show bats's error. To do so, enable the `--debug` flag.
+
+There's more examples [https://github.com/bats-core/bats-detik#examples](here). And this one is a [real test](https://github.com/little-angry-clouds/charts/blob/master/alertmanager-actions/particle/default/test.bats) that I use for my charts.
