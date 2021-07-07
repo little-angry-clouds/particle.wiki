@@ -33,4 +33,4 @@ jobs:
           done
 ```
 
-You may check [this repository](https://github.com/little-angry-clouds/charts) to se a real example.
+You may check [this repository](https://github.com/little-angry-clouds/charts) to see a real example.
