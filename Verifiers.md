@@ -56,7 +56,7 @@ Change the verifier configuration on your `particle.yml` file:
 ```yaml
 verifier: |-
   set -e
-  ./bats/bin/bats particle/default/test.bats
+  bats particle/default/test.bats
 ```
 
 If your test fails, it won't show bats's error. To do so, enable the `--debug` flag.
