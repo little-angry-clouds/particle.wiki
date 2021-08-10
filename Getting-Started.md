@@ -28,9 +28,12 @@ brew install particle
 If you don't, you can get the binary from GitHub's release page, decompress the file and move it to your PATH.
 
 ```bash
-# TODO terminar ese curl
 # You need curl and jq (https://stedolan.github.io/jq/)
 curl -s https://api.github.com/repos/little-angry-clouds/particle/releases/latest | jq -r ".assets[].browser_download_url"
+# It will return a list of combination of binaries from different architectures and OS, choose the one you want and download it
+curl https://github.com/little-angry-clouds/particle/releases/download/v0.0.7/particle_0.0.7_linux_amd64.tar.gz -L -o particle.tar.gz
+tar xzf particle.tar.gz
+sudo mv particle /usr/local/bin
 ```
 
 Once downloaded, you should add it your path. It might depend on your system, so you should make sure it's correctly done. Usually moving it to `/usr/local/bin` is enough.
