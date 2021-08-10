@@ -46,6 +46,8 @@ For example, you'll might want to execute [yamllint](https://github.com/adrienve
 
 For that reason, the `linter` component just executes the commands that you pass to it through the configuration.
 
+You may see examples [here](https://github.com/little-angry-clouds/particle/wiki/Linters).
+
 ### Scenarios
 
 The scenarios are a way of having multiple `particle` configurations. For example, you might want to have a scenario for your local development in which the `driver` is `kind`. But for your CI, you might want to have a different scenario, which would be making the `driver` be `eks`. (This is an example, since at the moment `kind` is the only supported driver.)

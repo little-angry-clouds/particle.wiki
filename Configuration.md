@@ -48,6 +48,8 @@ provisioner:
 lint: |-
   set -e
   helm lint
+  yamllint values.yaml
+  helm template . | kubeval
 verifier: |-
   set -e
   bats particle/default/test.bats
@@ -118,6 +120,8 @@ dependency:
       repository-url: https://drone.github.io/charts
 ```
 
+You may see examples [here](https://github.com/little-angry-clouds/particle/wiki/Verifiers).
+
 ## Prepare
 - **name**: The name of the helm chart.
 - **values**: The configuration for the preparation. When using `helm`, it would be the values for the helm chart. **Optional**
@@ -140,3 +144,5 @@ linter: |-
   set -e
   helm lint
 ```
+
+You may see examples [here](https://github.com/little-angry-clouds/particle/wiki/Linters).
