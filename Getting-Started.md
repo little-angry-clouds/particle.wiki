@@ -2,7 +2,8 @@ In this guide we'll walk you through how to install particle, create a helm char
 
 We'll be using the default `driver` and `provisioner`, which are `kind` and `helm`.
 
-## Step 0: Install requirements
+## Step 0: Install all
+### Native installation
 
 Before we can do anything, we need to have some tools installed. Those will be `helm` and `kubectl`. `kubectl` is not necessary for `particle` to work correctly, we'll use it only to explore the created cluster.
 
@@ -14,11 +15,9 @@ brew install kubectl helm
 
 If you don't have brew, you'll have to install [helm](https://helm.sh/docs/intro/install/) and [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) as its documentations states.
 
-## Step 1: Install the CLI
+Now, you'll need to download particle.
 
-If it's your first time using `particle`, you'll need to download the binary.
-
-If you use brew:
+Again, if you use brew:
 
 ```bash
 brew tap little-angry-clouds/my-brews
@@ -51,6 +50,32 @@ particle version
 
 You should see the CLI version.
 
+## Step 0: Docker instalation
+
+There's a docker image at [littleangryclouds/particle](https://hub.docker.com/r/littleangryclouds/particle). It has installed multiple tools:
+- Multiple kubectl versions
+- Helm 3
+- Bats
+- Yamllint
+- Kubeval
+- Kind
+
+It does not have an entrypoint, so you can use any of it freely.
+
+The complete docker order would be:
+
+```yaml
+docker run -ti --volume $(pwd):/$(pwd | xargs -n1 basename) --volume /var/run/docker.sock:/var/run/docker.sock \
+--volume /var/lib/docker/:/var/lib/docker/ --volume $HOME/.kube/kind-config:/root/.kube/config --net host \
+--workdir /$(pwd | xargs -n1 basename) littleangryclouds/particle particle test
+```
+
+Now, that's a way to long command, so it would be recommended to do an alias to make the dockerized particle behave exactly like native particle would be:
+
+```sh
+alias particle="docker run -ti --volume $(pwd):/$(pwd | xargs -n1 basename) --volume /var/run/docker.sock:/var/run/docker.sock --volume /var/lib/docker/:/var/lib/docker/ --volume $HOME/.kube/kind-config:/root/.kube/config --net host --workdir /$(pwd | xargs -n1 basename) littleangryclouds/particle:v0.0.8 particle"
+```
+
 ## Step 2: Create a helm chart
 
 Now that the CLI is running locally, we'll begin to use it. It's time to create the helm chart. For example purposes, we'll call the chart `nginx`. 
@@ -63,7 +88,7 @@ particle init chart nginx
 
 If there's no error, this command has created a directory named `nginx`. If you list it, you'll it's pretty much the same as creating the chart with `helm`. The main difference is the `particle` directory, which contains a default `scenario` with some default values.
 
-The `particle.yml` will contain somthing like:
+The `particle.yml` will contain something like:
 
 ```yaml
 driver:
@@ -104,7 +129,7 @@ The next step would be test the chart. Test implies doing a bunch of stuff. We'l
 
 Particle is initialized with the default configuration, which means that all the tools used in the testing are done with the `helm` binary. 
 
-For the sake of simiplification in this example, the testing examples are:
+For the sake of simplification in this example, the testing examples are:
 
 - Lint with `helm lint`
 - Create the kubernetes cluster with `kind`
