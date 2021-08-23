@@ -104,3 +104,58 @@ dependency:
 ```
 
 You can see a list of the checks and its IDs [here](https://github.com/zegl/kube-score/blob/master/README_CHECKS.md).
+
+### KubeLinter
+
+#### Install
+
+If you have brew:
+
+```sh
+brew install kube-linter
+```
+
+Check [their documentation](https://docs.kubelinter.io/#/?id=installing-kubelinter) to see more ways.
+
+#### Example
+
+The next example disables all the tests that by default would be activated when creating an empty chart. Is your job to make you chart comply with theese checks and then you stop ignoring them. To deactivate all the examples, you should create a `.kube-linter.yml` file at the root of your directory with the next contents:
+
+```yaml
+---
+checks:
+  addAllBuiltIn: true
+  exclude:
+    - "privileged-ports"
+    - "default-service-account"
+    - "no-liveness-probe"
+    - "no-read-only-root-fs"
+    - "no-readiness-probe"
+    - "required-annotation-email"
+    - "required-label-owner"
+    - "run-as-non-root"
+    - "unset-cpu-requirements"
+    - "unset-memory-requirements"
+```
+
+And the next is the `particle` configuration:
+
+```yaml
+---
+driver:
+  name: kind
+provisioner:
+  name: helm
+lint: |-
+  set -e
+  yamllint values.yaml
+  helm template . | kube-linter lint -
+  helm lint
+verifier: |-
+  set -e
+  helm test nginx
+dependency:
+  name: helm
+```
+
+You can see a list of the checks and its IDs [here](https://docs.kubelinter.io/#/generated/checks).
