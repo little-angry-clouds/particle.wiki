@@ -70,7 +70,7 @@ docker run -ti --volume $(pwd):/$(pwd | xargs -n1 basename) --volume /var/run/do
 --workdir /$(pwd | xargs -n1 basename) littleangryclouds/particle particle test
 ```
 
-Now, that's a way to long command, so it would be recommended to do an alias to make the dockerized particle behave exactly like native particle would be:
+Now, that's a way too long command, so it would be recommended to do an alias to make the dockerized particle behave exactly like native particle would be:
 
 ```sh
 alias particle="docker run -ti --volume $(pwd):/$(pwd | xargs -n1 basename) --volume /var/run/docker.sock:/var/run/docker.sock --volume /var/lib/docker/:/var/lib/docker/ --volume $HOME/.kube/kind-config:/root/.kube/config --net host --workdir /$(pwd | xargs -n1 basename) littleangryclouds/particle:v0.0.8 particle"
