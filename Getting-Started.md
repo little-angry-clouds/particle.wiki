@@ -59,6 +59,8 @@ There's a docker image at [littleangryclouds/particle](https://hub.docker.com/r/
 - Yamllint
 - Kubeval
 - Kind
+- kube-score
+- kube-lint
 
 It does not have an entrypoint, so you can use any of it freely.
 
