@@ -14,13 +14,13 @@ As you can see, those steps should be easily automatized. For doing so, there's 
 - `linter`
 - `scenarios`
 
-### Driver
+## Driver
 
 The `driver` is the component that manages the kubernetes cluster. Its interface is comprised by:
 - Create: It creates the cluster. With the `kind` `driver`, it executes `kind create cluster`.
 - Destroy: It destroys the cluster. With the `kind` `driver`, it executes `kind destroy cluster`.
 
-### Provisioner
+## Provisioner
 
 The `provisioner` is the component that manages the kubernetes manifests. Its interface is comprised by:
 - Cleanup: It uninstalls all the kubernetes manifests. With the `helm` `provisioner`, it executes `helm uninstall` for both the dependencies and the main manifests.
@@ -28,7 +28,7 @@ The `provisioner` is the component that manages the kubernetes manifests. Its in
 - Prepare: It installs the dependencie's manifests. With the `helm` `provisioner`, it executes `helm install` for the dependencies.
 - Converge: It installs the main manifests. With the `helm` `provisioner`, it executes `helm install` for the main manifests.
 
-### Verifier
+## Verifier
 
 The `verifier` it's not really a component as much as a "do what you need" section. That's because the verifying process it's really different from the previous steps. You'll want to create one cluster, but you'll might want to execute multiple verifiers. 
 
@@ -38,7 +38,7 @@ For that reason, the `verifier` component just executes the commands that you pa
 
 You may see examples [here](https://github.com/little-angry-clouds/particle/wiki/Verifiers).
 
-### Linter
+## Linter
 
 The `linter` it's not really a component as much as a "do what you need" section. That's because the linting process it's really different from the previous steps. You'll want to create one cluster, but you'll might want to execute multiple linters. 
 
@@ -48,6 +48,12 @@ For that reason, the `linter` component just executes the commands that you pass
 
 You may see examples [here](https://github.com/little-angry-clouds/particle/wiki/Linters).
 
-### Scenarios
+## Scenarios
 
 The scenarios are a way of having multiple `particle` configurations. For example, you might want to have a scenario for your local development in which the `driver` is `kind`. But for your CI, you might want to have a different scenario, which would be making the `driver` be `eks`. (This is an example, since at the moment `kind` is the only supported driver.)
+
+# Flow diagram
+
+When executing `particle test`, the flow diagram would be:
+
+![Particle Flow](./img/particle-flow.png)
