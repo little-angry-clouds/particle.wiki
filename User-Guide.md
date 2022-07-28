@@ -276,7 +276,7 @@ dependency:
       repository-url: https://drone.github.io/charts
 ```
 
-You may see examples [here](#Verifiers).
+You may see examples [here](#verifiers).
 
 ## Prepare
 - **name**: The name of the helm chart.
@@ -301,7 +301,7 @@ linter: |-
   helm lint
 ```
 
-You may see examples [here](https://github.com/little-angry-clouds/particle/wiki/Linters).
+You may see examples [here](#linters).
 
 # Commands
 In this section we'll see each command that `particle` supports and explain its function.
@@ -338,7 +338,7 @@ It checks that all the files are correctly linted. It's not integrated in `parti
 
 By default, it will execute `helm lint`.
 
-You can see more in the [configuration page](https://github.com/little-angry-clouds/particle/wiki/Configuration).
+You can see more in the [linters section](#linters).
 
 ## Prepare
 
@@ -354,7 +354,7 @@ It executes the tests that check that what's deployed in the cluster, it's in th
 
 By default, it will execute `helm test`.
 
-You can see more in the [configuration page](https://github.com/little-angry-clouds/particle/wiki/Configuration).
+You can see more in the [verifiers section](#verifiers).
 
 # CI Examples
 In this section we'll se how to use Particle with different CI and different methods of installation.
@@ -623,7 +623,7 @@ You can see a list of the checks and its IDs [here](https://docs.kubelinter.io/#
 If you have brew:
 
 ```sh
-brew install kube-linter
+brew install bats
 ```
 
 Check [their documentation](https://bats-core.readthedocs.io/en/stable/installation.html) to see more ways.
@@ -684,3 +684,9 @@ verifier: |-
 If your test fails, it won't show bats's error. To do so, enable the `--debug` flag.
 
 There's more examples [here](https://github.com/bats-core/bats-detik#examples). And this one is a [real test](https://github.com/little-angry-clouds/charts/blob/master/alertmanager-actions/particle/default/test.bats) that I use for my charts.
+
+# Provisioners
+
+## Helm
+
+## Helmfile
